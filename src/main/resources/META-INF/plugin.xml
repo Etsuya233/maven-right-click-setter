@@ -1,0 +1,27 @@
+<idea-plugin>
+    <id>com.etsuya.intellij.mavenrightclicksetter</id>
+    <name>Maven Right-Click Setter</name>
+    <vendor>etsuya</vendor>
+
+    <description><![CDATA[
+        Right-click on an XML file in the Project view and set it as the Maven
+        User Settings File under Build, Execution, Deployment > Build Tools > Maven.
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>org.jetbrains.idea.maven</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+    </extensions>
+
+    <actions>
+        <action id="MavenSetUserSettingsFile"
+                class="com.etsuya.intellij.mavenrightclicksetter.SetMavenUserSettingsAction"
+                text="Set as Maven User Settings File"
+                description="Use this XML file as the Maven User Settings File"
+                icon="AllIcons.FileTypes.Xml">
+            <add-to-group group-id="ProjectViewPopupMenu" anchor="last"/>
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>
